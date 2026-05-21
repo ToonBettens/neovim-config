@@ -17,6 +17,9 @@ map('n', '<leader>w', save_file, { desc = 'Write File', silent = true })
 -- Disable `s` behaviour (use `cl` instead)
 map({ 'n', 'x' }, 's', '<Nop>')
 
+-- Use <Esc> to leave terminal mode
+map('t', '<Esc>', '<C-\\><C-n>')
+
 -- <Esc>:
 -- * Escape to normal mode
 -- * Clear the command line
