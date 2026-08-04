@@ -9,7 +9,7 @@ Config.load.now_if_args(function()
     'vhdl', 'powershell', 'latex'
   }
   local nohighlight = {}
-  local noindent = { 'lua', 'vim', 'vimdoc', 'query', 'markdown', 'markdown_inline', 'systemverilog' }
+  local noindent = { 'lua', 'vim', 'vimdoc', 'query', 'markdown', 'markdown_inline', 'systemverilog', 'tcl' } -- Currently disabled
 
   -- Only manage, install and download parsers when not in minimal
   if not Config.minimal then
@@ -31,11 +31,12 @@ Config.load.now_if_args(function()
           pcall(vim.treesitter.stop, ev.buf)
         end
 
-        if not vim.tbl_contains(noindent, ft) then
-          vim.bo[ev.buf].indentexpr = "v:lua.vim.treesitter.indentexpr()"
-        else
-          vim.bo[ev.buf].indentexpr = ""
-        end
+        -- NOTE: Disable treesitter indentation!
+        -- if not vim.tbl_contains(noindent, ft) then
+        --   vim.bo[ev.buf].indentexpr = "v:lua.vim.treesitter.indentexpr()"
+        -- else
+        --   vim.bo[ev.buf].indentexpr = ""
+        -- end
 
       end
     end

@@ -147,7 +147,7 @@ Load.now_if_args(function()
     pattern = 'MiniFilesActionRename',
     desc = 'MiniFiles renaming file',
     callback = function(ev)
-      require('snacks').rename.on_rename_file(ev.data.from, ev.data.to) 
+      require('snacks').rename.on_rename_file(ev.data.from, ev.data.to)
     end
   })
 
@@ -240,7 +240,16 @@ end)
 
 
 --  ( mini.cmdline ) ===========================================================
-Load.later(function() require('mini.cmdline').setup() end)
+Load.later(function()
+  local blocked = { shellcmd = true }
+  require('mini.cmdline').setup({
+    autocomplete = {
+      predicate = function()
+        return not blocked[vim.fn.getcmdcompltype()]
+      end,
+    }
+  })
+end)
 
 
 --  ( mini.colors ) ============================================================
