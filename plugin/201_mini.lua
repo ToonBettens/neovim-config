@@ -228,13 +228,19 @@ Load.later(function()
       MiniClue.gen_clues.windows({ submode_resize = true }),
       MiniClue.gen_clues.z(),
       {
-        { mode = 'n', keys = '<leader>y', desc = '+Toggle' },
+        { mode = 'n', keys = '<leader>y',  desc = '+Toggle' },
         { mode = 'n', keys = '<leader>yo', desc = '+Options' },
-        { mode = 'n', keys = '<leader>s', desc = '+Session' },
-        { mode = 'n', keys = '<leader>p', desc = '+Pick' },
-        { mode = 'n', keys = '<leader>b', desc = '+Buffer' },
-        { mode = 'n', keys = '<leader>e', desc = '+Explore' },
-        { mode = 'n', keys = '<leader>o', desc = '+Other' },
+        { mode = 'n', keys = '<leader>s',  desc = '+Session' },
+        { mode = 'n', keys = '<leader>p',  desc = '+Pick' },
+        { mode = 'n', keys = '<leader>b',  desc = '+Buffer' },
+        { mode = 'n', keys = '<leader>e',  desc = '+Explore' },
+        -- No static '<leader>l' entry: it would show as a dead, white,
+        -- non-expanding leaf in buffers with no LSP attached (there'd be a
+        -- clue for the prefix but no real keys under it). Leaving it out lets
+        -- mini.clue derive the group purely from whatever real ruff/ty
+        -- keymaps exist on the buffer -- present (as "+N choices") only when
+        -- there's something real underneath it.
+        { mode = 'n', keys = '<leader>o',  desc = '+Other' },
       },
     },
   })

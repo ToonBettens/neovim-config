@@ -96,14 +96,15 @@ vim.o.foldtext    = ''       -- Use underlying text with its highlighting
 
 -- Diagnostics ================================================================
 local diagnostic_opts = {
-  signs = { priority = 9999, severity = { min = 'WARN', max = 'ERROR' } },
-  underline = { severity = { min = 'HINT', max = 'ERROR' } },
+  signs = { priority = 9999, severity = { min = 'HINT', max = 'ERROR' } },
+  underline = false,
   virtual_lines = false,
   virtual_text = {
     current_line = true,
     severity = { min = 'ERROR', max = 'ERROR' },
   },
   update_in_insert = false,
+  severity_sort = true, -- most severe diagnostic on a line takes visual priority
 }
 
 -- Avoid sourcing `vim.diagnostic` on startup

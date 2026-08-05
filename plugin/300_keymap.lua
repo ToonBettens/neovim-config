@@ -107,12 +107,60 @@ map('n', '<leader>pf', Snacks.picker.smart, { desc = 'Pick Files' })
 map('n', '<leader>pg', Snacks.picker.grep, { desc = 'Pick Grep' })
 map('n', '<leader>pb', Snacks.picker.buffers, { desc = 'Pick Buffers' })
 map('n', '<leader>pr', Snacks.picker.recent, { desc = 'Pick Recent' })
-map('n', '<leader>pn', Snacks.picker.notifications, { desc = 'Pick Notifications' })
+map('n', '<leader>pn', function() Snacks.picker.notifications({ focus = 'list' }) end, { desc = 'Pick Notifications' })
 map('n', '<leader>ph', Snacks.picker.help, { desc = 'Pick Help' })
-map('n', '<leader>pc', Snacks.picker.colorschemes, { desc = 'Pick Colorscheme' })
+map('n', '<leader>pc', function() Snacks.picker.colorschemes({ focus = 'list' }) end, { desc = 'Pick Colorscheme' })
 map('n', '<leader>pe', Snacks.picker.explorer, { desc = 'Pick Explorer' })
 map('n', '<leader>pp', function() Snacks.picker() end, { desc = 'Pick Picker' })
 map('n', '<leader>ps', MiniSessions.select, { desc = 'Pick Session' })
+
+-- Diagnostics picker with live-toggleable scope (<M-b>: current buffer only,
+-- <M-e>: errors only), rather than fixed at invocation time. `finder` re-runs
+-- on every toggle and reads `opts.buf_only`/`opts.errors_only` fresh each
+-- time, so it reflects whichever toggles are currently active.
+local function diagnostics_finder(opts, ctx)
+  -- `opts.origin_buf`, not `nvim_get_current_buf()`: by the time `finder`
+  -- runs, focus has moved into the picker's own floating buffer, so "current
+  -- buffer" would be the picker itself, not the file being diagnosed.
+  local bufnr = opts.buf_only and opts.origin_buf or nil
+  local severity = opts.errors_only and vim.diagnostic.severity.ERROR or nil
+  local items = {}
+  for _, diag in ipairs(vim.diagnostic.get(bufnr, severity and { severity = severity } or nil)) do
+    local severity_name = vim.diagnostic.severity[diag.severity] or ''
+    items[#items + 1] = {
+      text = table.concat({ severity_name, diag.source or '', diag.message }, ' '),
+      file = vim.api.nvim_buf_get_name(diag.bufnr),
+      buf = diag.bufnr,
+      lnum = diag.lnum,
+      severity = diag.severity,
+      pos = { diag.lnum + 1, diag.col },
+      end_pos = diag.end_lnum and { diag.end_lnum + 1, diag.end_col } or nil,
+      item = diag,
+    }
+  end
+  return ctx.filter:filter(items)
+end
+
+map('n', '<leader>pd', function()
+  Snacks.picker.diagnostics({
+    finder = diagnostics_finder,
+    format = 'diagnostic',
+    sort = { fields = { 'severity', 'file', 'lnum' } },
+    focus = 'list', -- open scrolling the list in normal mode, not typing a query
+    origin_buf = vim.api.nvim_get_current_buf(),
+    buf_only = false,
+    errors_only = false,
+    toggles = { buf_only = 'b', errors_only = 'e' },
+    win = {
+      input = { keys = { ['<M-b>'] = 'toggle_buf_only', ['<M-e>'] = 'toggle_errors_only' } },
+      list = {
+        keys = { ['<M-b>'] = 'toggle_buf_only', ['<M-e>'] = 'toggle_errors_only' },
+        wo = { wrap = true },
+      },
+    },
+    layout = { preset = 'vertical', layout = { width = 0.95, height = 0.9 } },
+  })
+end, { desc = 'Pick Diagnostics' })
 
 
 --  ( Buffers ) ================================================================

@@ -15,7 +15,7 @@ Load.now(function()
     picker = {
       ui_select = true,  -- replace 'vim.ui.select' everywhere
     },
-    image = { enabled = true },
+    -- image = { enabled = true },
   })
 end)
 
