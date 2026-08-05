@@ -33,5 +33,7 @@ Config.load.on_filetype = function(ft, f) misc.safely('filetype:' .. ft, f) end
 -- Enhanced keymap support for filetype-specific and LSP-aware keymaps
 Config.create.keymap = require('snacks').keymap.set
 
--- Minimal mode if NVIM_MINIMAL is set (to any value)
-Config.minimal = vim.env.NVIM_MINIMAL ~= nil
+-- Offline mode if NVIM_OFFLINE is set (to any value). Skips anything that would
+-- reach the network or a compiler beyond a plain `vim.pack.add` (e.g. treesitter
+-- parser installation) — for airgapped machines deployed via `make deploy`.
+Config.offline = vim.env.NVIM_OFFLINE ~= nil

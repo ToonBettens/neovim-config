@@ -11,10 +11,10 @@ Config.load.now_if_args(function()
   local nohighlight = {}
   local noindent = { 'lua', 'vim', 'vimdoc', 'query', 'markdown', 'markdown_inline', 'systemverilog', 'tcl' } -- Currently disabled
 
-  -- Only manage, install and download parsers when not in minimal
-  if not Config.minimal then
-    vim.pack.add({ "https://github.com/romus204/tree-sitter-manager.nvim" })
-    require('tree-sitter-manager').setup({ ensure_installed = languages })
+  -- Only manage, install and download parsers when not offline
+  if not Config.offline then
+    vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
+    require('nvim-treesitter').install(languages)
   end
 
   -- Start treesitters when file is opened

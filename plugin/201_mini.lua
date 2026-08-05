@@ -158,7 +158,9 @@ end)
 Load.now_if_args(function()
   require('mini.misc').setup({ make_global = { 'put', 'put_text' } })
   MiniMisc.setup_auto_root()       -- automated change of directory
-  MiniMisc.setup_termbg_sync()     -- terminal background synchronization
+  -- MiniMisc.setup_termbg_sync()  -- disabled: WezTerm doesn't answer the
+  -- OSC 11 query through the WSL/conhost chain, so this always times out
+  -- with a startup warning for a purely cosmetic feature.
   MiniMisc.setup_restore_cursor()  -- restore cursor position on file open
 end)
 

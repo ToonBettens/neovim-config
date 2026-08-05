@@ -21,6 +21,21 @@
 #   3. make backup            ← optional but recommended — snapshot current state first)
 #   4. make deploy
 #
+# Airgapped servers (no network at all — plain `git clone` can't fetch plugins
+# or treesitter parsers):
+#
+#   1. On a connected reference machine (same arch/OS as the target — compiled
+#      treesitter parsers are architecture-specific): run `nvim <some-file>`
+#      (plugin/parser installs only run eagerly when opened with a file arg —
+#      see `now_if_args` in init.lua) and wait for the "vim.pack: Installing
+#      plugins" messages to finish, so ~/.local/share/nvim/site is fully
+#      populated. Then `make bundle`.
+#   2. Transfer nvim-bundle.tar.gz to the target out-of-band.
+#   3. make deploy
+#   4. Set NVIM_OFFLINE in the server's shell profile (before nvim is first run)
+#      so Config.offline skips anything that would try to reach the network
+#      (e.g. nvim-treesitter's parser installer).
+#
 # Restore workflow:
 #
 #   1. make restore           ← lists backups, you choose one
@@ -43,18 +58,23 @@ PLUGIN_DEST := $(HOME)/.local/share/nvim/site
 # _mkbundle: shared tar logic (called with BUNDLE_OUT and BUNDLE_SRC_ROOT)
 #    Not a target — used as a macro via $(call _mkbundle, out, src_root)
 #    src_root must contain the Makefile at its top level already.
+#    Packs into a temp file first: when out lands inside src_root/CONFIG_SRC
+#    (as `bundle`'s output does), tar sees that directory's mtime change as
+#    it creates the output file and aborts with "file changed as we read it".
 define _mkbundle
 	@test -d "$(2)/$(CONFIG_SRC)" \
 		|| (echo "ERROR: $(2)/$(CONFIG_SRC) not found"; exit 1)
 	@echo "--> Packing $(1) ..."
-	@tar -czf "$(1)" \
+	@TMPOUT=$$(mktemp "$${TMPDIR:-/tmp}/nvim-bundle.XXXXXX.tar.gz"); \
+	tar -czf "$$TMPOUT" \
 		--exclude="$(CONFIG_SRC)/.git*" \
 		--exclude="$(CONFIG_SRC)/*.tar.gz" \
 		-C "$(2)" \
 		"$(CONFIG_SRC)" \
 		$(if $(wildcard $(2)/$(PLUGIN_SRC)),"$(PLUGIN_SRC)",) \
 		-C "$(CURDIR)" \
-		Makefile
+		Makefile \
+	&& mkdir -p "$(dir $(1))" && mv "$$TMPOUT" "$(1)"
 endef
 
 
