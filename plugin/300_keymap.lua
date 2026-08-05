@@ -133,7 +133,7 @@ map('n', '<leader>bW', function() MiniBufremove.wipeout(0, true) end, { desc = '
 
 
 --  ( Other ) ==================================================================
-vim.keymap.set('n', '<leader>ot', function() MiniTrailspace.trim() MiniTrailspace.trim_last_lines() end, { desc = 'Trim file' })
-vim.keymap.set('n', '<leader>oz', function() MiniMisc.zoom() end, { desc = 'Zoom' })
+map('n', '<leader>ot', function() MiniTrailspace.trim() MiniTrailspace.trim_last_lines() end, { desc = 'Trim file' })
+map('n', '<leader>oz', function() MiniMisc.zoom() end, { desc = 'Zoom' })
 
 end)

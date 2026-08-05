@@ -261,11 +261,8 @@ Load.later(function() require('mini.comment').setup() end)
 
 
 --  ( mini.cursorword ) ========================================================
-Load.later(function()
-  require('mini.cursorword').setup()
-  vim.api.nvim_set_hl(0, 'MiniCursorWordCurrent', { underline = true })
-  vim.api.nvim_set_hl(0, 'MiniCursorWord', { underline = true })
-end)
+-- Highlight groups set colorscheme-agnostically in 200_colorscheme.lua
+Load.later(function() require('mini.cursorword').setup() end)
 
 
 --  ( mini.diff ) ==============================================================

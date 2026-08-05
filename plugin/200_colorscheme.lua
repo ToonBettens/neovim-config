@@ -19,21 +19,6 @@ Config.create.autocmd('ColorScheme', {
     vim.api.nvim_set_hl(0, 'MiniFilesTitle',          { link = 'FloatTitle'             })
     vim.api.nvim_set_hl(0, 'MiniFilesTitleFocused',   { link = 'FloatTitle'             })
 
-    vim.api.nvim_set_hl(0, 'MiniPickBorder',          { link = 'FloatBorder'            })
-    vim.api.nvim_set_hl(0, 'MiniPickBorderBusy',      { link = 'DiagnosticFloatingWarn' })
-    vim.api.nvim_set_hl(0, 'MiniPickBorderText',      { link = 'FloatFooter'            })
-    vim.api.nvim_set_hl(0, 'MiniPickIconDirectory',   { link = 'Directory'              })
-    vim.api.nvim_set_hl(0, 'MiniPickIconFile',        { link = 'MiniPickNormal'         })
-    vim.api.nvim_set_hl(0, 'MiniPickHeader',          { link = 'DiagnosticFloatingHint' })
-    vim.api.nvim_set_hl(0, 'MiniPickMatchCurrent',    { link = 'CursorLine'             })
-    vim.api.nvim_set_hl(0, 'MiniPickMatchMarked',     { link = 'Visual'                 })
-    vim.api.nvim_set_hl(0, 'MiniPickMatchRanges',     { link = 'DiagnosticFloatingHint' })
-    vim.api.nvim_set_hl(0, 'MiniPickNormal',          { link = 'NormalFloat'            })
-    vim.api.nvim_set_hl(0, 'MiniPickPreviewLine',     { link = 'CursorLine'             })
-    vim.api.nvim_set_hl(0, 'MiniPickPreviewRegion',   { link = 'IncSearch'              })
-    vim.api.nvim_set_hl(0, 'MiniPickPrompt',          { link = 'FloatTitle'             })
-    vim.api.nvim_set_hl(0, 'MiniPickPromptCaret',     { link = 'MiniPickPrompt'         })
-    vim.api.nvim_set_hl(0, 'MiniPickPromptPrefix',    { link = 'MiniPickBorder'         })
   end,
 })
 
