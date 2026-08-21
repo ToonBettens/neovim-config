@@ -12,7 +12,9 @@ vim.filetype.add({
    set_ft('spectre', {'scs'}),
    set_ft('spice', {'sp', 'spi', 'spice', 'cdl'}),
    set_ft('svrf', {'svrf', 'svf', 'drc', 'lvs'}),
-   set_ft('text', {'f', 'txt'})
+   set_ft('text', {'f', 'txt'}),
+   set_ft('verilog', {'v'}),
+   set_ft('systemverilog', {'sv'})
   ),
   filename = {
     ['.cdsinit'] = 'skill'
