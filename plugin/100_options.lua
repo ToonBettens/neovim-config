@@ -94,6 +94,18 @@ vim.o.foldlevel   = 99       -- Folds are open unless manually closed
 vim.o.foldnestmax = 10       -- Create folds only for some number of nested levels
 vim.o.foldtext    = ''       -- Use underlying text with its highlighting
 
+-- `:diffthis` forces window-local 'foldlevel' to 0, overriding the global 99
+-- above, so every unchanged region of a diff opens collapsed. Put it back
+-- whenever a window enters diff mode -- `:diffsplit`, `:diffthis`, `<leader>gd`.
+-- 'foldlevel' rather than 'nofoldenable' so `zM`/`zc` still work on demand.
+Config.create.autocmd('OptionSet', {
+  pattern = 'diff',
+  desc = 'Keep folds open in diff mode',
+  callback = function()
+    if vim.v.option_new then vim.wo.foldlevel = 99 end
+  end,
+})
+
 -- Diagnostics ================================================================
 local diagnostic_opts = {
   signs = { priority = 9999, severity = { min = 'HINT', max = 'ERROR' } },

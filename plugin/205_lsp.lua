@@ -23,6 +23,13 @@ end
 -- a no-op if a matching client is already attached, so this is safe to
 -- call repeatedly).
 local function attach(buf)
+  -- Real files only. A scratch buffer ('nofile') carries a filetype for syntax
+  -- highlighting but has no path on disk -- the index side of a diff split, a
+  -- picker preview, and so on. Its name is not a real path, so the venv search
+  -- below would resolve from the wrong place and hand the server a document it
+  -- cannot open; ruff answers that by quitting with exit code 2.
+  if vim.bo[buf].buftype ~= '' then return end
+
   local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(buf))
   for _, tool in ipairs({ 'ruff', 'ty' }) do
     local bin, root = find_venv_tool(dir, tool)

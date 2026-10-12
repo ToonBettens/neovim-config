@@ -19,6 +19,19 @@ Config.create.autocmd('ColorScheme', {
     vim.api.nvim_set_hl(0, 'MiniFilesTitle',          { link = 'FloatTitle'             })
     vim.api.nvim_set_hl(0, 'MiniFilesTitleFocused',   { link = 'FloatTitle'             })
 
+    -- mini.diff overlay. By default `MiniDiffOverChangeBuf` links to
+    -- `MiniDiffOverChange`, so a removed word and the word replacing it get the
+    -- exact same colour and the overlay never says which side is which. Paint
+    -- the whole reference line as "old" instead and leave the buffer's own line
+    -- alone. Giving `Change` and `Context` one group also drops the per-word
+    -- highlighting, since a changed word and the text around it now match.
+    vim.api.nvim_set_hl(0, 'MiniDiffOverAdd',         { link = 'DiffAdd'                })
+    vim.api.nvim_set_hl(0, 'MiniDiffOverDelete',      { link = 'DiffDelete'             })
+    vim.api.nvim_set_hl(0, 'MiniDiffOverChange',      { link = 'DiffDelete'             })
+    vim.api.nvim_set_hl(0, 'MiniDiffOverContext',     { link = 'DiffDelete'             })
+    vim.api.nvim_set_hl(0, 'MiniDiffOverChangeBuf',   {                                 })
+    vim.api.nvim_set_hl(0, 'MiniDiffOverContextBuf',  {                                 })
+
   end,
 })
 

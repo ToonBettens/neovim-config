@@ -234,6 +234,8 @@ Load.later(function()
         { mode = 'n', keys = '<leader>p',  desc = '+Pick' },
         { mode = 'n', keys = '<leader>b',  desc = '+Buffer' },
         { mode = 'n', keys = '<leader>e',  desc = '+Explore' },
+        { mode = 'n', keys = '<leader>g',  desc = '+Git' },
+        { mode = 'n', keys = '<leader>gx', desc = '+Conflict' },
         -- No static '<leader>l' entry: it would show as a dead, white,
         -- non-expanding leaf in buffers with no LSP attached (there'd be a
         -- clue for the prefix but no real keys under it). Leaving it out lets
@@ -274,7 +276,13 @@ Load.later(function() require('mini.cursorword').setup() end)
 
 
 --  ( mini.diff ) ==============================================================
-Load.later(function() require('mini.diff').setup() end)
+Load.later(function()
+  require('mini.diff').setup()
+  -- mini.diff installs its default overlay highlights during `setup()`, which
+  -- runs *after* 200_colorscheme.lua has already handled the startup
+  -- colorscheme. Re-run those overrides so they win on the first buffer too.
+  vim.api.nvim_exec_autocmds('ColorScheme', { group = Config.augroup })
+end)
 
 
 --  ( mini.git ) ===============================================================
