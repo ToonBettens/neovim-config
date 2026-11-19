@@ -20,15 +20,8 @@ map({ 'n', 'x' }, 's', '<Nop>')
 -- Use <Esc> to leave terminal mode
 map('t', '<Esc>', '<C-\\><C-n>')
 
--- <Esc>:
--- * Escape to normal mode
--- * Clear the command line
--- * Stop mini.jump mode
-local esc_action = function()
-  vim.cmd.stopinsert()
-  MiniJump.stop_jumping()
-end
-map('n', '<Esc>', esc_action, { desc = 'Escape everything' })
+-- <Esc>: stop mini.jump mode
+map('n', '<Esc>', function() MiniJump.stop_jumping() end, { desc = 'Stop jumping' })
 
 -- <Tab>:
 -- * Cycle popup menu forwards
@@ -45,7 +38,7 @@ map_multistep('i', '<S-Tab>', { 'pmenu_prev', 'decrease_indent' })
 -- * Newline with minipairs context (fancy when inside of empty pair)
 map_multistep('i', '<CR>', { 'pmenu_accept', 'minipairs_cr' })
 
--- <CR>:
+-- <BS>:
 -- * Remove both pairs at once when removing empty pair.
 map_multistep('i', '<BS>', { 'minipairs_bs' })
 

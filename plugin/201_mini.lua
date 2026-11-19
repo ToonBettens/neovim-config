@@ -75,9 +75,6 @@ Load.now_if_args(function()
       end
     end
   })
-
-  -- Advertise to servers that Neovim now supports certain set of completion and signature features through 'mini.completion'.
-  vim.lsp.config('*', { capabilities = MiniCompletion.get_lsp_capabilities() })
 end)
 
 
@@ -125,7 +122,7 @@ Load.now_if_args(function()
     callback = function(ev)
       Config.create.keymap('n', 'g.', toggle_dotfiles, { buffer = ev.data.buf_id, desc = 'Toggle hidden files' })
       Config.create.keymap('n', 'g~', set_cwd, { buffer = ev.data.buf_id, desc = 'Set cwd' })
-      Config.create.keymap('n', 'gy', yank_path, { buffer = ev.data.buf_id, desc = 'Set cwd' })
+      Config.create.keymap('n', 'gy', yank_path, { buffer = ev.data.buf_id, desc = 'Yank path' })
       Config.create.keymap('n', '<C-w>s', function() split_window('horizontal') end, { buffer = ev.data.buf_id, desc = 'Split horizontal' })
       Config.create.keymap('n', '<C-w>v', function() split_window('vertical') end, { buffer = ev.data.buf_id, desc = 'Split vertical' })
     end
@@ -136,7 +133,7 @@ Load.now_if_args(function()
     pattern = 'MiniFilesExplorerOpen',
     desc = 'Add bookmarks to MiniFiles',
     callback = function(ev)
-      MiniFiles.set_bookmark('c', vim.fn.stdpath('config'), { desc = 'BT' })
+      MiniFiles.set_bookmark('c', vim.fn.stdpath('config'), { desc = 'Config' })
       MiniFiles.set_bookmark('w', vim.fn.getcwd, { desc = 'Working directory' })
       MiniFiles.set_bookmark('~', '~', { desc = 'Home directory' })
     end
@@ -382,11 +379,11 @@ end)
 
 
 --  ( mini.splitjoin ) =========================================================
-Load.now(function() require('mini.splitjoin').setup() end)
+Load.later(function() require('mini.splitjoin').setup() end)
 
 
 --  ( mini.surround ) ==========================================================
-Load.now(function() require('mini.surround').setup() end)
+Load.later(function() require('mini.surround').setup() end)
 
 
 --  ( mini.trailspace ) ========================================================

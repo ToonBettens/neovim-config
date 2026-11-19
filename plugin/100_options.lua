@@ -1,6 +1,5 @@
 -- General ====================================================================
 vim.g.mapleader = ' '
-vim.cmd.filetype('plugin indent on') -- Enable all filetype plugins
 vim.o.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
 
 -- ( Clipboard ) ===============================================================

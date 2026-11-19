@@ -69,6 +69,7 @@ define _mkbundle
 	tar -czf "$$TMPOUT" \
 		--exclude="$(CONFIG_SRC)/.git*" \
 		--exclude="$(CONFIG_SRC)/*.tar.gz" \
+		--exclude="$(CONFIG_SRC)/.claude" \
 		-C "$(2)" \
 		"$(CONFIG_SRC)" \
 		$(if $(wildcard $(2)/$(PLUGIN_SRC)),"$(PLUGIN_SRC)",) \

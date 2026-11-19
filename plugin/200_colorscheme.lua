@@ -14,7 +14,6 @@ Config.create.autocmd('ColorScheme', {
     vim.api.nvim_set_hl(0, 'MiniFilesBorder',         { link = 'FloatBorder'            })
     vim.api.nvim_set_hl(0, 'MiniFilesBorderModified', { link = 'DiagnosticFloatingWarn' })
     vim.api.nvim_set_hl(0, 'MiniFilesCursorLine',     { link = 'CursorLine'             })
-    vim.api.nvim_set_hl(0, 'MiniFilesFile',           { link = 'MiniFilesFile'          })
     vim.api.nvim_set_hl(0, 'MiniFilesNormal',         { link = 'NormalFloat'            })
     vim.api.nvim_set_hl(0, 'MiniFilesTitle',          { link = 'FloatTitle'             })
     vim.api.nvim_set_hl(0, 'MiniFilesTitleFocused',   { link = 'FloatTitle'             })
@@ -46,5 +45,5 @@ Load.now(function()
   })
 end)
 
--- Enable colorscheme
-vim.cmd.colorscheme("rose-pine")
+-- Enable colorscheme (inside `now` so a missing plugin only warns)
+Load.now(function() vim.cmd.colorscheme("rose-pine") end)

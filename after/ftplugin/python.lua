@@ -12,9 +12,12 @@ vim.b.miniindentscope_config = {
 -- the range actually covers and hand those back to the built-in formatter,
 -- which keeps 'textwidth', 'formatoptions' and indent behaviour as they are.
 
-local docstring_query = vim.treesitter.query.parse('python', [[
+-- No python parser yet (fresh machine, offline bundle without it): keep the
+-- built-in `gq` rather than erroring on every Python file.
+local ok_query, docstring_query = pcall(vim.treesitter.query.parse, 'python', [[
   (expression_statement (string (string_content) @doc))
 ]])
+if not ok_query then return end
 
 -- Line ranges (1-based, inclusive) of every docstring body in the buffer. The
 -- query matches a bare string expression, so `X = """..."""` -- whose string is
