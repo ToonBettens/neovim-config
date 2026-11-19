@@ -29,6 +29,19 @@ Config.load.later = function(f) misc.safely('later', f) end
 Config.load.now_if_args = vim.fn.argc(-1) > 0 and Config.load.now or Config.load.later
 Config.load.on_event = function(ev, f) misc.safely('event:' .. ev, f) end
 Config.load.on_filetype = function(ft, f) misc.safely('filetype:' .. ft, f) end
+-- `kinds` is a subset of { 'install', 'update', 'delete' }. Register before the
+-- plugin's `vim.pack.add`, or its first install fires before anyone listens.
+Config.load.on_packchanged = function(plugin_name, kinds, callback, desc)
+  Config.create.autocmd('PackChanged', {
+    desc = desc,
+    callback = function(ev)
+      local name, kind = ev.data.spec.name, ev.data.kind
+      if name ~= plugin_name or not vim.tbl_contains(kinds, kind) then return end
+      if not ev.data.active then vim.cmd.packadd(plugin_name) end
+      callback()
+    end,
+  })
+end
 
 -- Enhanced keymap support for filetype-specific and LSP-aware keymaps
 Config.create.keymap = require('snacks').keymap.set
