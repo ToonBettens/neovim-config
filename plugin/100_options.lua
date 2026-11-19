@@ -80,7 +80,11 @@ vim.o.inccommand = 'split' -- Show preview for substitute (:s) operations
 vim.o.hlsearch   = false   -- Don't highlight search results
 
 --  ( Completion ) =============================================================
-vim.o.complete        = '.,w,b,kspell'                  -- Use fewer sources
+-- No 'b': scanning every loaded buffer makes generated files (package-lock.json
+-- and friends, full of base64 integrity hashes) into completion candidates, and
+-- 'fuzzy' below lets an 86-char hash match a two-letter prefix. 'w' still covers
+-- every buffer actually visible in a window.
+vim.o.complete        = '.,w,kspell'                    -- Use fewer sources
 vim.o.completeopt     = 'menuone,noselect,fuzzy,nosort' -- Use custom behaviour
 vim.o.completetimeout = 100                             -- Limit sources delay
 
