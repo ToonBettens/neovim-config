@@ -24,8 +24,11 @@ Config.load.now_if_args(function()
     desc = "treesitter",
     callback = function(ev)
       local ft = vim.bo[ev.buf].filetype
+      -- Parser name, not filetype: 'sh' uses 'bash', 'verilog' uses
+      -- 'systemverilog', 'tex' uses 'latex', ...
+      local lang = vim.treesitter.language.get_lang(ft)
 
-      if vim.treesitter.language.add(ft) then
+      if lang and vim.treesitter.language.add(lang) then
         if not vim.tbl_contains(nohighlight, ft) then
           vim.treesitter.start(ev.buf)
         else
