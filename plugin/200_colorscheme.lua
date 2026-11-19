@@ -40,8 +40,8 @@ Load.now(function()
   vim.pack.add({
     "https://github.com/rebelot/kanagawa.nvim",
     "https://github.com/folke/tokyonight.nvim",
-    "https://github.com/catppuccin/nvim",
-    "https://github.com/rose-pine/neovim",
+    { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
+    { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
     "https://github.com/alexvzyl/nordic.nvim",
   })
 end)
