@@ -4,7 +4,8 @@ Config.load.now_if_args(function()
   local languages = {
     'c', 'vim', 'vimdoc', 'lua', 'query', 'bash', 'tcl',
     'gitignore', 'markdown', 'markdown_inline', 'html',
-    'css', 'javascript', 'csv', 'json', 'yaml', 'toml',
+    'css', 'javascript', 'typescript', 'svelte',
+    'csv', 'json', 'yaml', 'toml',
     'julia', 'python', 'rust', 'cpp', 'regex', 'systemverilog',
     'vhdl', 'powershell', 'latex'
   }
